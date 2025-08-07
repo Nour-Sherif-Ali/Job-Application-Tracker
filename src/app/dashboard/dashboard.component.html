@@ -1,0 +1,234 @@
+<div class="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50">
+  <!-- Header Section -->
+  <header class="bg-white/80 backdrop-blur-sm border-b border-gray-200 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+        <div>
+          <h1 class="text-3xl font-bold text-black">Job Application Tracker</h1>
+          <p class="mt-1 text-black">Manage and track your job applications efficiently</p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <button 
+            (click)="exportApplications()" 
+            class="bg-emerald-600 text-white px-4 py-2 rounded-xl hover:bg-emerald-700 transition-all duration-200 flex items-center gap-2 shadow-lg hover:shadow-emerald-200">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+            </svg>
+            Export
+          </button>
+          <div class="relative">
+            <input 
+              type="file" 
+              #fileInput 
+               
+              accept=".json"
+              class="hidden">
+            <button 
+              (click)="triggerFileInput()" 
+              class="bg-blue-600 text-white px-4 py-2 rounded-xl hover:bg-blue-700 transition-all duration-200 flex items-center gap-2 shadow-lg hover:shadow-blue-200">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+              </svg>
+              Import
+            </button>
+          </div>
+          <a 
+            routerLink="/add-job" 
+            class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-6 py-2 rounded-xl hover:from-indigo-700 hover:to-purple-700 transition-all duration-200 flex items-center gap-2 shadow-lg hover:shadow-indigo-200">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+            </svg>
+            Add Job
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Statistics Section -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8" *ngIf="statistics">
+      <div class="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-200 border border-gray-100">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-gray-600 text-sm font-medium">Total Applications</p>
+            <p class="text-3xl font-bold text-gray-900 mt-1">{{ statistics.total }}</p>
+          </div>
+          <div class="bg-blue-100 p-3 rounded-xl">
+            <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-200 border border-gray-100">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-gray-600 text-sm font-medium">Interviewing</p>
+            <p class="text-3xl font-bold text-yellow-600 mt-1">{{ statistics.interviewing }}</p>
+          </div>
+          <div class="bg-yellow-100 p-3 rounded-xl">
+            <svg class="w-6 h-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-200 border border-gray-100">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-gray-600 text-sm font-medium">Offers</p>
+            <p class="text-3xl font-bold text-green-600 mt-1">{{ statistics.offers }}</p>
+          </div>
+          <div class="bg-green-100 p-3 rounded-xl">
+            <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-200 border border-gray-100">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-gray-600 text-sm font-medium">Success Rate</p>
+            <p class="text-3xl font-bold text-indigo-600 mt-1">{{ statistics.successRate }}%</p>
+          </div>
+          <div class="bg-indigo-100 p-3 rounded-xl">
+            <svg class="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filters and Search Section -->
+    <div class="bg-white rounded-2xl p-6 shadow-lg mb-8 border border-gray-100">
+      <div class="flex flex-col lg:flex-row gap-4 items-center justify-between">
+        <div class="flex-1 w-full lg:max-w-md">
+          <div class="relative">
+            <input
+              type="text"
+              [(ngModel)]="searchTerm"
+              (ngModelChange)="onSearch()"
+              placeholder="Search by company or job title..."
+              class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-black transition-all duration-200">
+            <!-- <svg class="absolute left-3 top-3.5 w-4 h-4 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            </svg> -->
+          </div>
+        </div>
+        
+        <div class="flex flex-wrap gap-2">
+          <button
+            *ngFor="let status of statusOptions"
+            (click)="toggleStatusFilter(status)"
+            [class]="getFilterButtonClass(status)"
+            class="px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 border">
+            {{ status }}
+          </button>
+          <button
+            (click)="clearFilters()"
+            class="px-4 py-2 rounded-xl text-sm font-medium bg-gray-100 text-gray-700 hover:bg-gray-200 transition-all duration-200 border border-gray-300">
+            Clear All
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Applications Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" *ngIf="(filteredApplications || []).length > 0">
+      <div 
+        *ngFor="let application of filteredApplications; trackBy: trackByApplicationId" 
+        class="bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer border border-gray-100 hover:border-indigo-200 group"
+        (click)="navigateToDetails(application.id)">
+        
+        <div class="p-6">
+          <div class="flex justify-between items-start mb-4">
+            <div class="flex-1">
+              <h3 class="text-xl font-bold text-gray-900 truncate group-hover:text-indigo-600 transition-colors duration-200">
+                {{ application.companyName }}
+              </h3>
+              <p class="text-gray-600 font-medium mt-1">{{ application.jobTitle }}</p>
+            </div>
+            <span 
+              class="px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap ml-2"
+              [ngClass]="getStatusClass(application.status)">
+              {{ getStatusDisplay(application.status) }}
+            </span>
+          </div>
+          
+          <div class="flex items-center text-sm text-gray-500 mb-4">
+            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3a1 1 0 011-1h6a1 1 0 011 1v4h3a1 1 0 011 1v9a2 2 0 01-2 2H5a2 2 0 01-2-2V8a1 1 0 011-1h3z"></path>
+            </svg>
+            Applied: {{ formatDate(application.applicationDate) }}
+          </div>
+
+          <div class="flex items-center text-sm text-gray-500 mb-4" *ngIf="application.location">
+            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+            </svg>
+            {{ application.location }}
+          </div>
+          
+          <div class="text-sm text-gray-600 mb-4" *ngIf="application.notes">
+            <p class="line-clamp-2">{{ application.notes }}</p>
+          </div>
+
+          <div class="flex items-center justify-between pt-4 border-t border-gray-100">
+            <div class="flex items-center text-xs text-gray-500">
+              <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              {{ getDaysAgo(application.applicationDate) }} days ago
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="w-2 h-2 rounded-full" [ngClass]="getPriorityColor(application.priority)"></div>
+              <span class="text-xs text-gray-500 capitalize">{{ application.priority || 'medium' }} priority</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div class="text-center py-16" *ngIf="filteredApplications?.length === 0 && !isLoading">
+      <div class="max-w-md mx-auto">
+        <div class="bg-gray-100 rounded-full w-24 h-24 flex items-center justify-center mx-auto mb-6">
+          <svg class="w-12 h-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+          </svg>
+        </div>
+        <h3 class="text-xl font-semibold text-gray-900 mb-2">
+          {{ searchTerm || selectedStatuses.length > 0 ? 'No matching applications found' : 'No job applications yet' }}
+        </h3>
+        <p class="text-gray-600 mb-8" *ngIf="!searchTerm && selectedStatuses.length === 0">
+          Start tracking your job applications to see them here. Add your first application to get started!
+        </p>
+        <p class="text-gray-600 mb-8" *ngIf="searchTerm || selectedStatuses.length > 0">
+          Try adjusting your search terms or filters to find what you're looking for.
+        </p>
+        <a 
+          routerLink="/add-job" 
+          class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-8 py-3 rounded-xl hover:from-indigo-700 hover:to-purple-700 transition-all duration-200 inline-flex items-center gap-2 shadow-lg hover:shadow-indigo-200"
+          *ngIf="!searchTerm && selectedStatuses.length === 0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+          </svg>
+          Add Your First Job Application
+        </a>
+      </div>
+    </div>
+
+    <!-- Loading State -->
+    <div class="text-center py-16" *ngIf="isLoading">
+      <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600 mx-auto mb-4"></div>
+      <p class="text-gray-600">Loading your applications...</p>
+    </div>
+  </main>
+</div>
